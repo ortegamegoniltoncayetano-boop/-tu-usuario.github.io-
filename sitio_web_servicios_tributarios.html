@@ -1,0 +1,98 @@
+<?php
+/*
+Theme Name: Consultorio DEBEHABER
+Theme URI: https://consultoriodebehaber.com
+Author: Consultorio DEBEHABER
+Description: Tema WordPress informativo para servicios tributarios dirigido a empresas y personas naturales.
+Version: 1.0
+*/
+?>
+
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+  <meta charset="<?php bloginfo('charset'); ?>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?php bloginfo('name'); ?></title>
+  <?php wp_head(); ?>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f6f8; color:#333; }
+    header { background: linear-gradient(135deg,#0a3d62,#1e90ff); color:#fff; padding:30px; text-align:center; }
+    nav { background:#0a3d62; padding:10px; text-align:center; }
+    nav a { color:#fff; margin:0 15px; text-decoration:none; font-weight:bold; }
+    section { padding:40px; max-width:1000px; margin:auto; }
+    h2 { color:#0a3d62; }
+    .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,.1); }
+    footer { background:#0a3d62; color:#fff; text-align:center; padding:20px; }
+    #chatbot { position:fixed; bottom:20px; right:20px; width:300px; background:#fff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+    #chat-header { background:#1e90ff; color:#fff; padding:10px; text-align:center; font-weight:bold; }
+    #chat-body { padding:10px; height:200px; overflow-y:auto; font-size:14px; }
+    #chat-input { display:flex; border-top:1px solid #ddd; }
+    #chat-input input { flex:1; border:none; padding:10px; }
+    #chat-input button { border:none; background:#1e90ff; color:#fff; padding:10px; }
+    .bot { background:#eaf2ff; padding:8px; border-radius:5px; margin-bottom:5px; }
+    .user { background:#d1ffd6; padding:8px; border-radius:5px; margin-bottom:5px; text-align:right; }
+  </style>
+</head>
+<body <?php body_class(); ?>>
+
+<header>
+  <h1>CONSULTORIO DEBEHABER</h1>
+  <p>Servicios tributarios profesionales para empresas y personas naturales</p>
+</header>
+
+<nav>
+  <a href="#">Inicio</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#servicios">Servicios</a>
+</nav>
+
+<section id="inicio">
+  <h2>Bienvenidos</h2>
+  <p>En el <strong>Consultorio DEBEHABER</strong> brindamos asesoría tributaria integral enfocada en el cumplimiento normativo, la optimización fiscal y la seguridad tributaria frente a SUNAT.</p>
+</section>
+
+<section id="nosotros">
+  <h2>Nosotros</h2>
+  <p>Somos un equipo de especialistas en tributación comprometidos con la ética, la actualización normativa y la correcta gestión de las obligaciones tributarias.</p>
+</section>
+
+<section id="servicios">
+  <h2>Servicios Tributarios</h2>
+  <div class="services">
+    <div class="card"><h3>Asesoría Tributaria Integral</h3><p>Acompañamiento permanente en el cumplimiento tributario.</p></div>
+    <div class="card"><h3>Planeamiento Tributario</h3><p>Estrategias legales para optimizar impuestos.</p></div>
+    <div class="card"><h3>Declaraciones SUNAT</h3><p>PDT mensuales y declaraciones anuales.</p></div>
+    <div class="card"><h3>Fiscalizaciones</h3><p>Atención de requerimientos y fiscalizaciones.</p></div>
+    <div class="card"><h3>Personas Naturales</h3><p>Rentas, devoluciones y regularizaciones.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>© <?php echo date('Y'); ?> Consultorio DEBEHABER</p>
+</footer>
+
+<div id="chatbot">
+  <div id="chat-header">Asistente Tributario 🤖</div>
+  <div id="chat-body"><div class="bot">Hola, soy tu asistente tributario. ¿En qué puedo ayudarte?</div></div>
+  <div id="chat-input">
+    <input type="text" id="userInput" placeholder="Escribe tu consulta...">
+    <button onclick="sendMessage()">Enviar</button>
+  </div>
+</div>
+
+<script>
+function sendMessage(){
+  const i=document.getElementById('userInput');
+  if(i.value.trim()==='')return;
+  const c=document.getElementById('chat-body');
+  const u=document.createElement('div');u.className='user';u.innerText=i.value;c.appendChild(u);
+  const b=document.createElement('div');b.className='bot';b.innerText='Gracias por tu consulta. Un asesor del Consultorio DEBEHABER te contactará.';
+  setTimeout(()=>c.appendChild(b),600);i.value='';c.scrollTop=c.scrollHeight;
+}
+</script>
+
+<?php wp_footer(); ?>
+</body>
+</html>
